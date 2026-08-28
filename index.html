@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Matrícula Inmobiliaria y Catastro - Sedes Educativas</title>
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <i data-lucide="school" class="icon-logo"></i>
+        <div>
+          <h1>Control de Predios Educativos</h1>
+          <p>Registro de Matrícula Inmobiliaria y Ficha Catastral</p>
+        </div>
+      </div>
+      <button id="btn-settings" class="btn-icon" title="Configurar Conexión">
+        <i data-lucide="settings"></i>
+      </button>
+    </header>
+
+    <!-- Settings Panel (Collapsible) -->
+    <section id="settings-panel" class="settings-panel hidden">
+      <div class="panel-header">
+        <h3><i data-lucide="link-2"></i> Configuración de Google Apps Script</h3>
+        <button id="btn-close-settings" class="btn-close">&times;</button>
+      </div>
+      <div class="panel-body">
+        <p class="help-text">Ingrese la URL del Web App de Google Apps Script para sincronizar los datos en tiempo real.</p>
+        <div class="form-group-inline">
+          <input type="url" id="input-api-url" placeholder="https://script.google.com/macros/s/..." aria-label="API URL">
+          <button id="btn-save-settings" class="btn-primary">Guardar</button>
+        </div>
+        <div class="status-badge-container">
+          <span id="api-status" class="badge badge-error">
+            <i data-lucide="circle-dot"></i> Sin Conexión
+          </span>
+          <button id="btn-test-connection" class="btn-text">Probar Conexión</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Card -->
+    <main class="main-card">
+      
+      <!-- Selection Method Tabs -->
+      <div class="tabs">
+        <button id="tab-cascade" class="tab-button active">
+          <i data-lucide="list-filter"></i> Búsqueda en Cascada
+        </button>
+        <button id="tab-search" class="tab-button">
+          <i data-lucide="search"></i> Búsqueda Directa
+        </button>
+      </div>
+
+      <!-- Tab Content: Cascade Select -->
+      <section id="content-cascade" class="tab-content active-content">
+        <div class="form-grid">
+          <!-- Municipio Select -->
+          <div class="form-group">
+            <label for="select-muni"><i data-lucide="map-pin"></i> Municipio</label>
+            <div class="custom-select-wrapper">
+              <select id="select-muni" class="custom-select">
+                <option value="">-- Seleccione un Municipio --</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- IE Select -->
+          <div class="form-group">
+            <label for="select-ie"><i data-lucide="building"></i> Institución Educativa</label>
+            <div class="custom-select-wrapper">
+              <select id="select-ie" class="custom-select" disabled>
+                <option value="">-- Seleccione una Institución Educativa --</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Sede Select -->
+          <div class="form-group full-width">
+            <label for="select-sede"><i data-lucide="map-pins"></i> Sede Educativa (Código DANE)</label>
+            <div class="custom-select-wrapper">
+              <select id="select-sede" class="custom-select" disabled>
+                <option value="">-- Seleccione una Sede Educativa --</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab Content: Direct Search -->
+      <section id="content-search" class="tab-content hidden">
+        <div class="form-group search-container">
+          <label for="search-input"><i data-lucide="search"></i> Buscar Sede Educativa</label>
+          <div class="search-input-wrapper">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="search-input" placeholder="Escriba el nombre de la sede, de la I.E. o el código DANE...">
+            <button id="btn-clear-search" class="btn-clear">&times;</button>
+          </div>
+          <!-- Results Dropdown -->
+          <div id="search-results" class="search-results-list hidden">
+            <!-- Will be populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Sede Information Panel -->
+      <section id="sede-info-card" class="sede-info-card hidden">
+        <div class="info-header">
+          <h4 id="info-sede-name">Nombre de la Sede</h4>
+          <span id="info-sede-dane" class="badge-dane">DANE: 123456789012</span>
+        </div>
+        <div class="info-grid">
+          <div>
+            <span class="info-label">Municipio:</span>
+            <span id="info-muni-val" class="info-value">-</span>
+          </div>
+          <div>
+            <span class="info-label">Institución Educativa:</span>
+            <span id="info-ie-val" class="info-value">-</span>
+          </div>
+          <div>
+            <span class="info-label">Dirección:</span>
+            <span id="info-dir-val" class="info-value">-</span>
+          </div>
+          <div>
+            <span class="info-label">Zona / Sector:</span>
+            <span id="info-zona-val" class="info-value">-</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Predio Form -->
+      <form id="predio-form" class="predio-form disabled-form">
+        <h3 class="form-title"><i data-lucide="file-edit"></i> Datos Catastrales y de Registro</h3>
+        
+        <div class="form-grid">
+          <!-- Matrícula Inmobiliaria -->
+          <div class="form-group">
+            <label for="input-matricula"><i data-lucide="file-key"></i> Matrícula Inmobiliaria</label>
+            <input type="text" id="input-matricula" placeholder="Ej. 120-12345" disabled>
+            <span class="field-hint">Número de registro de la matrícula inmobiliaria del predio.</span>
+          </div>
+
+          <!-- Ficha Catastral -->
+          <div class="form-group">
+            <label for="input-catastro"><i data-lucide="landmark"></i> Ficha Catastral</label>
+            <input type="text" id="input-catastro" placeholder="Ej. 1701300010..." disabled>
+            <span class="field-hint">Código de identificación catastral de la propiedad.</span>
+          </div>
+        </div>
+
+        <!-- File Upload Section -->
+        <div class="upload-section">
+          <h4 class="upload-title"><i data-lucide="folder-open"></i> Documentación de Soporte</h4>
+          <p class="help-text">Suba archivos en formato PDF o Imagen (máx. 10MB c/u). Se guardarán en Google Drive.</p>
+          
+          <div class="form-grid">
+            <!-- Soporte Matrícula -->
+            <div class="form-group">
+              <label><i data-lucide="file-text"></i> Soporte de Matrícula Inmobiliaria</label>
+              <div class="dropzone" id="dropzone-matricula">
+                <input type="file" id="file-matricula" accept=".pdf,image/*" class="file-input" disabled>
+                <div class="dropzone-content">
+                  <i data-lucide="upload-cloud" class="upload-icon"></i>
+                  <p class="primary-text">Arrastre el archivo aquí o haga clic</p>
+                  <p class="secondary-text">PDF o Imagen hasta 10MB</p>
+                </div>
+                <div class="file-info hidden" id="file-info-matricula">
+                  <i data-lucide="file" class="file-type-icon"></i>
+                  <div class="file-details">
+                    <span class="file-name">archivo.pdf</span>
+                    <span class="file-size">1.2 MB</span>
+                  </div>
+                  <button type="button" class="btn-remove-file" id="btn-remove-matricula">&times;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Soporte Ficha Catastral -->
+            <div class="form-group">
+              <label><i data-lucide="file-text"></i> Soporte de Ficha Catastral</label>
+              <div class="dropzone" id="dropzone-catastro">
+                <input type="file" id="file-catastro" accept=".pdf,image/*" class="file-input" disabled>
+                <div class="dropzone-content">
+                  <i data-lucide="upload-cloud" class="upload-icon"></i>
+                  <p class="primary-text">Arrastre el archivo aquí o haga clic</p>
+                  <p class="secondary-text">PDF o Imagen hasta 10MB</p>
+                </div>
+                <div class="file-info hidden" id="file-info-catastro">
+                  <i data-lucide="file" class="file-type-icon"></i>
+                  <div class="file-details">
+                    <span class="file-name">archivo.pdf</span>
+                    <span class="file-size">1.2 MB</span>
+                  </div>
+                  <button type="button" class="btn-remove-file" id="btn-remove-catastro">&times;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notification Banner -->
+        <div id="status-banner" class="status-banner hidden">
+          <div class="banner-content">
+            <i data-lucide="info" class="banner-icon"></i>
+            <span class="banner-message">Mensaje de estado</span>
+          </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="form-actions">
+          <button type="submit" id="btn-submit" class="btn-submit btn-primary" disabled>
+            <i data-lucide="save"></i> Registrar Información
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <div class="modal-icon success">
+          <i data-lucide="check-circle-2"></i>
+        </div>
+        <h2>¡Registro Exitoso!</h2>
+        <p>La información ha sido guardada en la hoja de cálculo de Google Sheets y organizada en Google Drive.</p>
+        
+        <div class="summary-card">
+          <div class="summary-row">
+            <strong>Sede:</strong>
+            <span id="modal-sede-name">-</span>
+          </div>
+          <div class="summary-row">
+            <strong>Matrícula:</strong>
+            <span id="modal-matricula-val">-</span>
+          </div>
+          <div class="summary-row">
+            <strong>Ficha Catastral:</strong>
+            <span id="modal-catastro-val">-</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" id="btn-open-drive" target="_blank" class="btn-primary">
+            <i data-lucide="external-link"></i> Abrir Carpeta en Google Drive
+          </a>
+          <button id="btn-close-modal" class="btn-secondary">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App configurations -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
