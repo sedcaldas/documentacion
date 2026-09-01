@@ -67,7 +67,6 @@ const elSuccessModal = document.getElementById('success-modal');
 const elModalSedeName = document.getElementById('modal-sede-name');
 const elModalMatriculaVal = document.getElementById('modal-matricula-val');
 const elModalCatastroVal = document.getElementById('modal-catastro-val');
-const elOpenDriveBtn = document.getElementById('btn-open-drive');
 const elCloseModalBtn = document.getElementById('btn-close-modal');
 
 /**
@@ -683,7 +682,7 @@ async function handleFormSubmit(e) {
       showStatus('¡Datos registrados correctamente!', 'success');
       
       // Mostrar modal de éxito
-      showSuccessModal(result.folderUrl);
+      showSuccessModal();
       
       // Limpiar archivos subidos en el formulario
       removeFile('matricula');
@@ -736,17 +735,10 @@ function convertFileToBase64(file) {
   });
 }
 
-function showSuccessModal(driveFolderUrl) {
+function showSuccessModal() {
   elModalSedeName.textContent = selectedSede.name;
   elModalMatriculaVal.textContent = elInputMatricula.value.trim() || 'No registrada';
   elModalCatastroVal.textContent = elInputCatastro.value.trim() || 'No registrada';
-
-  if (driveFolderUrl) {
-    elOpenDriveBtn.href = driveFolderUrl;
-    elOpenDriveBtn.classList.remove('hidden');
-  } else {
-    elOpenDriveBtn.classList.add('hidden');
-  }
 
   elSuccessModal.classList.remove('hidden');
   lucide.createIcons();
