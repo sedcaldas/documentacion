@@ -1,271 +1,561 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registro de Matrícula Inmobiliaria y Catastro - Sedes Educativas</title>
-  <!-- Google Fonts - Inter -->
+  <meta name="description"
+    content="Sistema de Registro de Soportes de Titularidad / Propiedad - Secretaría de Educación Departamental de Caldas">
+  <meta name="theme-color" content="#007a33">
+  <title>acreditar la propiedad o titularidad de un bien inmueble de Instituciones y Sedes Educativas| SEDCALDAS -
+    Secretaría de Educación de Caldas</title>
+
+  <!-- Google Fonts: Montserrat, Barlow e Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="bg-gradient"></div>
-  
-  <div class="container">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="logo-area">
-        <i data-lucide="school" class="icon-logo"></i>
-        <div>
-          <h1>Control de Predios Educativos</h1>
-          <p>Registro de Matrícula Inmobiliaria y Ficha Catastral</p>
-        </div>
-      </div>
-      <button id="btn-settings" class="btn-icon" title="Configurar Conexión">
-        <i data-lucide="settings"></i>
-      </button>
-    </header>
 
-    <!-- Settings Panel (Collapsible) -->
+<body>
+
+  <!-- 1. BARRA SUPERIOR INSTITUCIONAL (Top Toolbar SEDCALDAS) -->
+  <div class="top-toolbar">
+    <div class="toolbar-container">
+      <div class="toolbar-left">
+        <span class="gov-flag-badge">
+          <span class="flag-stripe yellow"></span>
+          <span class="flag-stripe green"></span>
+          <span class="flag-stripe red"></span>
+        </span>
+        <span class="toolbar-entity">Gobernación de Caldas | Secretaría de Educación Departamental</span>
+      </div>
+      <div class="toolbar-right">
+        <a href="https://outlook.live.com/owa/?nlp=1" target="_blank" rel="noopener" class="toolbar-link">
+          <i data-lucide="mail"></i> Correo Interno
+        </a>
+        <span class="toolbar-divider">|</span>
+        <a href="http://sgi.caldas.gov.co/" target="_blank" rel="noopener" class="toolbar-link">
+          <i data-lucide="shield-check"></i> SGC
+        </a>
+        <span class="toolbar-divider">|</span>
+        <a href="http://sac2.gestionsecretariasdeeducacion.gov.co/app_Login/?sec=15" target="_blank" rel="noopener"
+          class="toolbar-link">
+          <i data-lucide="user-check"></i> SAC II (PQRSD)
+        </a>
+        <span class="toolbar-divider">|</span>
+        <button id="btn-settings" class="toolbar-btn-settings" title="Configuración de Conexión Google Sheets">
+          <i data-lucide="settings"></i> Configuración
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CABECERA PRINCIPAL CON LOGO DE SEDCALDAS -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="header-brand-wrap">
+        <a href="https://sedcaldas.edu.co" target="_blank" class="brand-link" title="Secretaría de Educación de Caldas">
+          <div class="brand-logo-combo">
+            <!-- Logo oficial de SEDCALDAS con fallback a emblema vectorial -->
+            <img src="https://sedcaldas.edu.co/images/banners/logo-sedcaldas_2024.png" alt="Logo SEDCALDAS 2024"
+              class="official-sed-logo"
+              onerror="this.style.display='none'; document.getElementById('vector-sed-logo').style.display='flex';">
+
+            <div id="vector-sed-logo" class="vector-logo-fallback" style="display:none;">
+              <div class="logo-shield">
+                <i data-lucide="landmark"></i>
+              </div>
+              <div class="logo-text-block">
+                <span class="entity-gov">GOBERNACIÓN DE CALDAS</span>
+                <span class="entity-sed">Secretaría de Educación</span>
+                <span class="entity-slogan">Primero la Gente</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="header-system-title">
+        <div class="system-badge">
+          <i data-lucide="database"></i> SISTEMA DE INFORMACIÓN
+        </div>
+        <h1>Control de Predios Educativos</h1>
+        <p>Registro de Matrícula Inmobiliaria y Catastro</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. BARRA DE NAVEGACIÓN INSTITUCIONAL VERDE -->
+  <nav class="sed-navbar">
+    <div class="navbar-container">
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="https://sedcaldas.edu.co" target="_blank" class="nav-link">
+            <i data-lucide="home"></i> Inicio
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="https://sedcaldas.edu.co/dependencias/organigrama-mision-y-vision" target="_blank" class="nav-link">
+            <i data-lucide="layers"></i> Dependencias
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="https://sedcaldas.edu.co/nuestros-proyectos" target="_blank" class="nav-link">
+            <i data-lucide="check-square"></i> Proyectos
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="#" class="nav-link">
+            <i data-lucide="map-pinned"></i> Registro y Catastro de Sedes
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="https://sedcaldas.edu.co/documentos/circulares" target="_blank" class="nav-link">
+            <i data-lucide="file-text"></i> Documentos
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="https://sedcaldas.edu.co/atencion-al-ciudadano/servicios" target="_blank" class="nav-link">
+            <i data-lucide="users"></i> Atención al Ciudadano
+          </a>
+        </li>
+      </ul>
+      <div class="nav-quick-status">
+        <span id="api-status" class="badge-status badge-status-warning">
+          <i data-lucide="circle-dot"></i> Conectando...
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 4. CINTA DE AVISOS Y BANNER INSTITUCIONAL -->
+  <div class="ticker-section">
+    <div class="ticker-container">
+      <div class="ticker-label">
+        <i data-lucide="bell"></i> AVISOS IMPORTANTES
+      </div>
+      <div class="ticker-content">
+        <span class="ticker-text">
+          Área de Planeación e Infraestructura: Módulo oficial de registro y actualización predial de las Instituciones
+          Educativas de Caldas.
+        </span>
+      </div>
+      <div class="ticker-date">
+        <i data-lucide="calendar"></i> 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. PANEL DESPLEGABLE DE CONFIGURACIÓN (GAS API) -->
+  <div class="app-wrapper">
     <section id="settings-panel" class="settings-panel hidden">
       <div class="panel-header">
-        <h3><i data-lucide="link-2"></i> Configuración de Google Apps Script</h3>
-        <button id="btn-close-settings" class="btn-close">&times;</button>
+        <div class="panel-title-wrap">
+          <i data-lucide="cloud-cog" class="panel-title-icon"></i>
+          <div>
+            <h3>Configuración de Google Apps Script</h3>
+            <p>Conexión del Web App para sincronización con Google Sheets y Google Drive</p>
+          </div>
+        </div>
+        <button id="btn-close-settings" class="btn-close" title="Cerrar">&times;</button>
       </div>
       <div class="panel-body">
-        <p class="help-text">Ingrese la URL del Web App de Google Apps Script para sincronizar los datos en tiempo real.</p>
         <div class="form-group-inline">
-          <input type="url" id="input-api-url" placeholder="https://script.google.com/macros/s/..." aria-label="API URL">
-          <button id="btn-save-settings" class="btn-primary">Guardar</button>
-        </div>
-        <div class="status-badge-container">
-          <span id="api-status" class="badge badge-error">
-            <i data-lucide="circle-dot"></i> Sin Conexión
-          </span>
-          <button id="btn-test-connection" class="btn-text">Probar Conexión</button>
+          <div class="input-with-icon">
+            <i data-lucide="link" class="input-icon"></i>
+            <input type="url" id="input-api-url" placeholder="https://script.google.com/macros/s/.../exec"
+              aria-label="API URL">
+          </div>
+          <button id="btn-save-settings" class="btn-sed btn-sed-primary">
+            <i data-lucide="save"></i> Guardar
+          </button>
+          <button id="btn-test-connection" class="btn-sed btn-sed-outline">
+            <i data-lucide="activity"></i> Probar Conexión
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Main Card -->
+    <!-- 6. TARJETA PRINCIPAL DE APLICACIÓN -->
     <main class="main-card">
-      
-      <!-- Selection Method Tabs -->
-      <div class="tabs">
-        <button id="tab-cascade" class="tab-button active">
-          <i data-lucide="list-filter"></i> Búsqueda en Cascada
-        </button>
-        <button id="tab-search" class="tab-button">
-          <i data-lucide="search"></i> Búsqueda Directa
-        </button>
+
+      <!-- Encabezado de la Tarjeta del Formulario -->
+      <div class="card-header-banner">
+        <div class="header-banner-content">
+          <div class="header-icon-box">
+            <i data-lucide="school"></i>
+          </div>
+          <div>
+            <h2>Actualización de Datos Inmobiliarios y Catastrales</h2>
+            <p>Seleccione el municipio, la institución y la sede educativa para consultar o actualizar su matrícula y
+              ficha catastral.</p>
+          </div>
+        </div>
       </div>
 
-      <!-- Tab Content: Cascade Select -->
-      <section id="content-cascade" class="tab-content active-content">
-        <div class="form-grid">
-          <!-- Municipio Select -->
-          <div class="form-group">
-            <label for="select-muni"><i data-lucide="map-pin"></i> Municipio</label>
-            <div class="custom-select-wrapper">
-              <select id="select-muni" class="custom-select">
-                <option value="">-- Seleccione un Municipio --</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- IE Select -->
-          <div class="form-group">
-            <label for="select-ie"><i data-lucide="building"></i> Institución Educativa</label>
-            <div class="custom-select-wrapper">
-              <select id="select-ie" class="custom-select" disabled>
-                <option value="">-- Seleccione una Institución Educativa --</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Sede Select -->
-          <div class="form-group full-width">
-            <label for="select-sede"><i data-lucide="map-pins"></i> Sede Educativa (Código DANE)</label>
-            <div class="custom-select-wrapper">
-              <select id="select-sede" class="custom-select" disabled>
-                <option value="">-- Seleccione una Sede Educativa --</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tab Content: Direct Search -->
-      <section id="content-search" class="tab-content hidden">
-        <div class="form-group search-container">
-          <label for="search-input"><i data-lucide="search"></i> Buscar Sede Educativa</label>
-          <div class="search-input-wrapper">
-            <i data-lucide="search" class="search-icon"></i>
-            <input type="text" id="search-input" placeholder="Escriba el nombre de la sede, de la I.E. o el código DANE...">
-            <button id="btn-clear-search" class="btn-clear">&times;</button>
-          </div>
-          <!-- Results Dropdown -->
-          <div id="search-results" class="search-results-list hidden">
-            <!-- Will be populated dynamically -->
-          </div>
-        </div>
-      </section>
-
-      <!-- Sede Information Panel -->
-      <section id="sede-info-card" class="sede-info-card hidden">
-        <div class="info-header">
-          <h4 id="info-sede-name">Nombre de la Sede</h4>
-          <span id="info-sede-dane" class="badge-dane">DANE: 123456789012</span>
-        </div>
-        <div class="info-grid">
-          <div>
-            <span class="info-label">Municipio:</span>
-            <span id="info-muni-val" class="info-value">-</span>
-          </div>
-          <div>
-            <span class="info-label">Institución Educativa:</span>
-            <span id="info-ie-val" class="info-value">-</span>
-          </div>
-          <div>
-            <span class="info-label">Dirección:</span>
-            <span id="info-dir-val" class="info-value">-</span>
-          </div>
-          <div>
-            <span class="info-label">Zona / Sector:</span>
-            <span id="info-zona-val" class="info-value">-</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Predio Form -->
-      <form id="predio-form" class="predio-form disabled-form">
-        <h3 class="form-title"><i data-lucide="file-edit"></i> Datos Catastrales y de Registro</h3>
-        
-        <div class="form-grid">
-          <!-- Matrícula Inmobiliaria -->
-          <div class="form-group">
-            <label for="input-matricula"><i data-lucide="file-key"></i> Matrícula Inmobiliaria</label>
-            <input type="text" id="input-matricula" placeholder="Ej. 120-12345" disabled>
-            <span class="field-hint">Número de registro de la matrícula inmobiliaria del predio.</span>
-          </div>
-
-          <!-- Ficha Catastral -->
-          <div class="form-group">
-            <label for="input-catastro"><i data-lucide="landmark"></i> Ficha Catastral</label>
-            <input type="text" id="input-catastro" placeholder="Ej. 1701300010..." disabled>
-            <span class="field-hint">Código de identificación catastral de la propiedad.</span>
-          </div>
-        </div>
-
-        <!-- File Upload Section -->
-        <div class="upload-section">
-          <h4 class="upload-title"><i data-lucide="folder-open"></i> Documentación de Soporte</h4>
-          <p class="help-text">Suba archivos en formato PDF o Imagen (máx. 10MB c/u). Se guardarán en Google Drive.</p>
-          
-          <div class="form-grid">
-            <!-- Soporte Matrícula -->
-            <div class="form-group">
-              <label><i data-lucide="file-text"></i> Soporte de Matrícula Inmobiliaria</label>
-              <div class="dropzone" id="dropzone-matricula">
-                <input type="file" id="file-matricula" accept=".pdf,image/*" class="file-input" disabled>
-                <div class="dropzone-content">
-                  <i data-lucide="upload-cloud" class="upload-icon"></i>
-                  <p class="primary-text">Arrastre el archivo aquí o haga clic</p>
-                  <p class="secondary-text">PDF o Imagen hasta 10MB</p>
-                </div>
-                <div class="file-info hidden" id="file-info-matricula">
-                  <i data-lucide="file" class="file-type-icon"></i>
-                  <div class="file-details">
-                    <span class="file-name">archivo.pdf</span>
-                    <span class="file-size">1.2 MB</span>
-                  </div>
-                  <button type="button" class="btn-remove-file" id="btn-remove-matricula">&times;</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Soporte Ficha Catastral -->
-            <div class="form-group">
-              <label><i data-lucide="file-text"></i> Soporte de Ficha Catastral</label>
-              <div class="dropzone" id="dropzone-catastro">
-                <input type="file" id="file-catastro" accept=".pdf,image/*" class="file-input" disabled>
-                <div class="dropzone-content">
-                  <i data-lucide="upload-cloud" class="upload-icon"></i>
-                  <p class="primary-text">Arrastre el archivo aquí o haga clic</p>
-                  <p class="secondary-text">PDF o Imagen hasta 10MB</p>
-                </div>
-                <div class="file-info hidden" id="file-info-catastro">
-                  <i data-lucide="file" class="file-type-icon"></i>
-                  <div class="file-details">
-                    <span class="file-name">archivo.pdf</span>
-                    <span class="file-size">1.2 MB</span>
-                  </div>
-                  <button type="button" class="btn-remove-file" id="btn-remove-catastro">&times;</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Notification Banner -->
-        <div id="status-banner" class="status-banner hidden">
-          <div class="banner-content">
-            <i data-lucide="info" class="banner-icon"></i>
-            <span class="banner-message">Mensaje de estado</span>
-          </div>
-        </div>
-
-        <!-- Submit Buttons -->
-        <div class="form-actions">
-          <button type="submit" id="btn-submit" class="btn-submit btn-primary" disabled>
-            <i data-lucide="save"></i> Registrar Información
+      <!-- Pestañas de Selección -->
+      <div class="tabs-container">
+        <div class="tabs">
+          <button id="tab-cascade" class="tab-button active">
+            <i data-lucide="list-tree"></i> Búsqueda a través de Municipio -> I.E. -> Sede)
+          </button>
+          <button id="tab-search" class="tab-button">
+            <i data-lucide="search"></i> Búsqueda Directa por Nombre o DANE
           </button>
         </div>
-      </form>
+      </div>
+
+      <div class="card-body">
+        <!-- Pestaña 1: Cascada Select -->
+        <section id="content-cascade" class="tab-content active-content">
+          <div class="form-grid-3">
+            <!-- Municipio Select -->
+            <div class="form-group">
+              <label for="select-muni">
+                <i data-lucide="map-pin"></i> 1. Municipio:
+              </label>
+              <div class="custom-select-wrapper">
+                <select id="select-muni" class="custom-select">
+                  <option value="">-- Seleccione un Municipio --</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- IE Select -->
+            <div class="form-group">
+              <label for="select-ie">
+                <i data-lucide="building-2"></i> 2. Institución Educativa:
+              </label>
+              <div class="custom-select-wrapper">
+                <select id="select-ie" class="custom-select" disabled>
+                  <option value="">-- Seleccione una I.E. --</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Sede Select -->
+            <div class="form-group">
+              <label for="select-sede">
+                <i data-lucide="map-pinned"></i> 3. Sede Educativa (DANE):
+              </label>
+              <div class="custom-select-wrapper">
+                <select id="select-sede" class="custom-select" disabled>
+                  <option value="">-- Seleccione una Sede --</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pestaña 2: Búsqueda Directa -->
+        <section id="content-search" class="tab-content hidden">
+          <div class="form-group search-container">
+            <label for="search-input">
+              <i data-lucide="search"></i> Buscar por Nombre de Sede, Institución o Código DANE:
+            </label>
+            <div class="search-input-wrapper">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="search-input" placeholder="Ej: Escuela Kennedy, San Rafael, 217013...">
+              <button id="btn-clear-search" class="btn-clear" title="Limpiar búsqueda">&times;</button>
+            </div>
+            <!-- Lista de Resultados de Búsqueda -->
+            <div id="search-results" class="search-results-list hidden"></div>
+          </div>
+        </section>
+
+        <!-- Panel Informativo de la Sede Seleccionada -->
+        <section id="sede-info-card" class="sede-info-card hidden">
+          <div class="info-header">
+            <div class="info-header-title">
+              <div class="sede-badge-icon"><i data-lucide="graduation-cap"></i></div>
+              <div>
+                <span class="info-badge-pre">SEDE EDUCATIVA SELECCIONADA</span>
+                <h4 id="info-sede-name">Nombre de la Sede</h4>
+              </div>
+            </div>
+            <span id="info-sede-dane" class="badge-dane">DANE: 123456789012</span>
+          </div>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label"><i data-lucide="map-pin"></i> Municipio:</span>
+              <span id="info-muni-val" class="info-value">-</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label"><i data-lucide="building"></i> Institución Educativa:</span>
+              <span id="info-ie-val" class="info-value">-</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label"><i data-lucide="navigation"></i> Dirección:</span>
+              <span id="info-dir-val" class="info-value">-</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label"><i data-lucide="compass"></i> Zona / Sector:</span>
+              <span id="info-zona-val" class="info-value">-</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Formulario de Datos Prediales -->
+        <form id="predio-form" class="predio-form disabled-form">
+          <div class="section-divider">
+            <span class="divider-title">
+              <i data-lucide="file-check-2"></i> Datos Catastrales y de Matrícula Inmobiliaria
+            </span>
+          </div>
+
+          <div class="form-grid-2">
+            <!-- Matrícula Inmobiliaria -->
+            <div class="form-group">
+              <label for="input-matricula">
+                <i data-lucide="file-key"></i> Matrícula Inmobiliaria:
+              </label>
+              <div class="input-with-icon">
+                <i data-lucide="file-text" class="input-icon"></i>
+                <input type="text" id="input-matricula" placeholder="Ej: 120-123456" disabled>
+              </div>
+              <span class="field-hint">Número de registro en la Oficina de Registro de Instrumentos Públicos.</span>
+            </div>
+
+            <!-- Ficha Catastral -->
+            <div class="form-group">
+              <label for="input-catastro">
+                <i data-lucide="landmark"></i> Ficha Catastral:
+              </label>
+              <div class="input-with-icon">
+                <i data-lucide="hash" class="input-icon"></i>
+                <input type="text" id="input-catastro" placeholder="Ej: 170130001000000000000000000000" disabled>
+              </div>
+              <span class="field-hint">Código único de identificación catastral asignado al predio.</span>
+            </div>
+          </div>
+
+          <!-- Documentación de Soporte -->
+          <div class="upload-section">
+            <div class="upload-header">
+              <i data-lucide="paperclip"></i>
+              <div>
+                <h4 class="upload-title">Documentación y Soportes Digitales del inmueble</h4>
+                <p class="help-text">Adjuntar los documentos que acrediten o soporten la titularidad o propiedad del
+                  bien inmueble,
+                  tales como Certificado de Tradición y Libertad, escritura pública, acto administrativo de
+                  transferencia de dominio, posesión, certificación del resguardo y certificado MinInterior del
+                  resguardo u otros
+                  documentos que permitan demostrar la titularidad del inmueble para su
+                  almacenamiento en Google Drive.</p>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <!-- Soporte Matrícula -->
+              <div class="form-group">
+                <label class="dropzone-label">
+                  <i data-lucide="file-check"></i> Certificado de Tradición / Matrícula
+                </label>
+                <div class="dropzone" id="dropzone-matricula">
+                  <input type="file" id="file-matricula" accept=".pdf,image/*" class="file-input" disabled>
+                  <div class="dropzone-content">
+                    <div class="dropzone-icon-wrap">
+                      <i data-lucide="upload-cloud" class="upload-icon"></i>
+                    </div>
+                    <p class="primary-text">Arrastre el soporte de matrícula o haga clic</p>
+                    <p class="secondary-text">Formatos permitidos: PDF, JPG, PNG (Máx 10MB)</p>
+                  </div>
+                  <div class="file-info hidden" id="file-info-matricula">
+                    <i data-lucide="file-text" class="file-type-icon"></i>
+                    <div class="file-details">
+                      <span class="file-name">archivo.pdf</span>
+                      <span class="file-size">1.2 MB</span>
+                    </div>
+                    <button type="button" class="btn-remove-file" id="btn-remove-matricula"
+                      title="Eliminar archivo">&times;</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Soporte Ficha Catastral -->
+              <div class="form-group">
+                <label class="dropzone-label">
+                  <i data-lucide="file-spreadsheet"></i> Certificado Catastral / Ficha IGAC
+                </label>
+                <div class="dropzone" id="dropzone-catastro">
+                  <input type="file" id="file-catastro" accept=".pdf,image/*" class="file-input" disabled>
+                  <div class="dropzone-content">
+                    <div class="dropzone-icon-wrap">
+                      <i data-lucide="upload-cloud" class="upload-icon"></i>
+                    </div>
+                    <p class="primary-text">Arrastre el certificado catastral o haga clic</p>
+                    <p class="secondary-text">Formatos permitidos: PDF, JPG, PNG (Máx 10MB)</p>
+                  </div>
+                  <div class="file-info hidden" id="file-info-catastro">
+                    <i data-lucide="file-text" class="file-type-icon"></i>
+                    <div class="file-details">
+                      <span class="file-name">archivo.pdf</span>
+                      <span class="file-size">1.2 MB</span>
+                    </div>
+                    <button type="button" class="btn-remove-file" id="btn-remove-catastro"
+                      title="Eliminar archivo">&times;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Banner de Notificación -->
+          <div id="status-banner" class="status-banner hidden">
+            <div class="banner-content">
+              <i data-lucide="info" class="banner-icon"></i>
+              <span class="banner-message">Mensaje de estado</span>
+            </div>
+          </div>
+
+          <!-- Botón de Envío Oficial SEDCALDAS -->
+          <div class="form-actions">
+            <button type="submit" id="btn-submit" class="btn-sed-submit" disabled>
+              <i data-lucide="check-circle-2"></i> Guardar y Sincronizar Registro Predial
+            </button>
+          </div>
+        </form>
+      </div>
     </main>
 
-    <!-- Success Modal -->
+    <!-- Modal de Éxito Estilo SEDCALDAS -->
     <div id="success-modal" class="modal hidden">
       <div class="modal-backdrop"></div>
       <div class="modal-content">
-        <div class="modal-icon success">
-          <i data-lucide="check-circle-2"></i>
-        </div>
-        <h2>¡Registro Exitoso!</h2>
-        <p>La información ha sido guardada en la hoja de cálculo de Google Sheets y organizada en Google Drive.</p>
-        
-        <div class="summary-card">
-          <div class="summary-row">
-            <strong>Sede:</strong>
-            <span id="modal-sede-name">-</span>
+        <div class="modal-header-accent"></div>
+        <div class="modal-body-wrap">
+          <div class="modal-icon-success">
+            <i data-lucide="badge-check"></i>
           </div>
-          <div class="summary-row">
-            <strong>Matrícula:</strong>
-            <span id="modal-matricula-val">-</span>
-          </div>
-          <div class="summary-row">
-            <strong>Ficha Catastral:</strong>
-            <span id="modal-catastro-val">-</span>
-          </div>
-        </div>
+          <h3>¡Registro Guardado Exitosamente!</h3>
+          <p class="modal-desc">La información predial ha sido sincronizada en la base de datos oficial y los soportes
+            han sido archivados en Google Drive.</p>
 
-        <div class="modal-actions">
-          <a href="#" id="btn-open-drive" target="_blank" class="btn-primary">
-            <i data-lucide="external-link"></i> Abrir Carpeta en Google Drive
-          </a>
-          <button id="btn-close-modal" class="btn-secondary">Aceptar</button>
+          <div class="summary-card">
+            <div class="summary-row">
+              <span class="sum-label"><i data-lucide="school"></i> Sede Educativa:</span>
+              <span id="modal-sede-name" class="sum-value">-</span>
+            </div>
+            <div class="summary-row">
+              <span class="sum-label"><i data-lucide="file-key"></i> Matrícula:</span>
+              <span id="modal-matricula-val" class="sum-value font-mono">-</span>
+            </div>
+            <div class="summary-row">
+              <span class="sum-label"><i data-lucide="landmark"></i> Ficha Catastral:</span>
+              <span id="modal-catastro-val" class="sum-value font-mono">-</span>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <a href="#" id="btn-open-drive" target="_blank" class="btn-sed btn-sed-primary">
+              <i data-lucide="folder-symlink"></i> Abrir Carpeta en Google Drive
+            </a>
+            <button id="btn-close-modal" class="btn-sed btn-sed-secondary">Cerrar</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- App configurations -->
+  <!-- 7. PIE DE PÁGINA INSTITUCIONAL OFICIAL DE SEDCALDAS -->
+  <footer class="sed-footer">
+    <div class="footer-top">
+      <div class="footer-container">
+        <!-- Columna 1: Identidad Institucional -->
+        <div class="footer-col brand-col">
+          <div class="footer-brand">
+            <h4>SEDCALDAS</h4>
+            <span class="footer-sub">Secretaría de Educación Departamental</span>
+          </div>
+          <p class="footer-text">
+            Gobernación de Caldas. Promoviendo una educación incluyente, de calidad y con infraestructura digna para
+            todos los niños, niñas y jóvenes de Caldas.
+          </p>
+          <div class="footer-badges">
+            <span class="badge-pill"><i data-lucide="check"></i> Calidad Certificada</span>
+            <span class="badge-pill"><i data-lucide="shield"></i> SGC</span>
+          </div>
+        </div>
+
+        <!-- Columna 2: Sede y Horarios -->
+        <div class="footer-col">
+          <h5 class="footer-heading"><i data-lucide="map-pin"></i> Sede Principal</h5>
+          <ul class="footer-contact-list">
+            <li>
+              <strong>Dirección:</strong> Carrera 21 Calles 22 y 23, Edificio Licorera
+            </li>
+            <li>
+              <strong>Ciudad:</strong> Manizales, Caldas - Colombia
+            </li>
+            <li>
+              <strong>Horario de Atención:</strong>
+              <br>Lunes a Jueves: 8:00 a.m. - 6:00 p.m.
+              <br>Viernes: 7:00 a.m. - 3:00 p.m.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Canales de Atención -->
+        <div class="footer-col">
+          <h5 class="footer-heading"><i data-lucide="phone-call"></i> Contacto y PQRSD</h5>
+          <ul class="footer-contact-list">
+            <li>
+              <strong>Línea Telefónica:</strong> (+57) 6 898 2444
+            </li>
+            <li>
+              <strong>Correo Atención al Ciudadano:</strong>
+              <br><a href="mailto:atencionalciudadano@sedcaldas.gov.co">atencionalciudadano@sedcaldas.gov.co</a>
+            </li>
+            <li>
+              <strong>PQRSD / SAC II:</strong>
+              <br><a href="http://sac2.gestionsecretariasdeeducacion.gov.co/app_Login/?sec=15" target="_blank"
+                rel="noopener">Sistema de Atención al Ciudadano</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Enlaces de Interés -->
+        <div class="footer-col">
+          <h5 class="footer-heading"><i data-lucide="link"></i> Enlaces de Interés</h5>
+          <ul class="footer-links-list">
+            <li><a href="https://caldas.gov.co" target="_blank"><i data-lucide="chevron-right"></i> Gobernación de
+                Caldas</a></li>
+            <li><a href="https://www.mineducacion.gov.co" target="_blank"><i data-lucide="chevron-right"></i> Ministerio
+                de Educación Nacional</a></li>
+            <li><a href="https://sedcaldas.edu.co/sala-de-prensa/articles-category-blog" target="_blank"><i
+                  data-lucide="chevron-right"></i> Noticias y Sala de Prensa</a></li>
+            <li><a href="https://caldas.gov.co/index.php/inicio/mecanismos-de-control/transparencia" target="_blank"><i
+                  data-lucide="chevron-right"></i> Transparencia y Acceso a la Información</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra Inferior de Copyright -->
+    <div class="footer-bottom">
+      <div class="footer-container bottom-flex">
+        <p class="copyright-text">
+          &copy; 2026 <strong>Secretaría de Educación del Departamento de Caldas</strong>. Todos los derechos
+          reservados.
+        </p>
+        <div class="gov-co-logo-area">
+          <span class="gov-portal-tag">Portal Institucional SEDCALDAS</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App configurations & logic -->
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>
